@@ -45,5 +45,7 @@ fails, for example because upstream changed the patched lines, nothing changes h
 
 - For an urgent security fix, run the workflow by hand with `cooldown_days` set to 0.
 - CI checks that the package builds, not that it recognises a face.
-- GitHub pauses scheduled workflows in public repos after 60 days without activity.
+- GitHub pauses scheduled workflows in public repos after 60 days without commits. Each daily
+  run re-enables the workflow to prevent that. If updates stop, check the Actions tab.
+- Changes to the recipe pushed to `main` are built too.
 - Once upstream has an equivalent fix, this repo is no longer needed.

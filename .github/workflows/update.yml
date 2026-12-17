@@ -2,6 +2,10 @@ name: Update biopass
 on:
   schedule:
     - cron: '17 6 * * *'
+  # Recipe changes get a build too, even without a new release.
+  push:
+    branches: [main]
+    paths: ['biopass/**', '*.sh', '.github/**']
   workflow_dispatch:
     inputs:
       cooldown_days:
@@ -36,7 +40,7 @@ jobs:
             ./bump.sh set "$new"
             echo "version=$new" >> "$GITHUB_OUTPUT"
           fi
-      - if: steps.check.outputs.version
+      - if: steps.check.outputs.version || github.event_name == 'push'
         run: docker run --rm -v "$PWD:/repo:ro" archlinux:base-devel /repo/ci-build.sh
 
   # Never runs upstream code. Pushes only after a successful build.
@@ -56,3 +60,15 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -am "biopass $VERSION"
           git push
+
+  # GitHub pauses schedules after 60 days without commits. Re-enabling the
+  # workflow from each run is meant to reset that timer.
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/update.yml/enable"
