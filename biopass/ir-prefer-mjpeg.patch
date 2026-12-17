@@ -1,0 +1,13 @@
+diff --git a/auth/face/common/capture_policy.cc b/auth/face/common/capture_policy.cc
+index 766feae..6e2727b 100644
+--- a/auth/face/common/capture_policy.cc
++++ b/auth/face/common/capture_policy.cc
+@@ -59,7 +59,7 @@ std::vector<libcamera::PixelFormat> pixelFormatPreference(CameraCaptureFormat fo
+     // instead of failing. Planar 4:2:0 carries the same luma in fewer bytes than
+     // YUYV, so it comes first.
+     preference = {libcamera::formats::R8,     libcamera::formats::NV12, libcamera::formats::NV21,
+-                  libcamera::formats::YUV420, libcamera::formats::YUYV, libcamera::formats::MJPEG};
++                  libcamera::formats::YUV420, libcamera::formats::MJPEG, libcamera::formats::YUYV};
+     preference.insert(preference.end(), packed_rgb.begin(), packed_rgb.end());
+   } else {
+     // Prefer MJPEG for the colour stream: an uncompressed YUYV stream at a
