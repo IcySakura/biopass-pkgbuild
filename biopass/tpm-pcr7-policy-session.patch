@@ -1,0 +1,18 @@
+diff --git a/auth/keyring/tpm2_seal.cc b/auth/keyring/tpm2_seal.cc
+index 944e98a..767a4cd 100644
+--- a/auth/keyring/tpm2_seal.cc
++++ b/auth/keyring/tpm2_seal.cc
+@@ -135,9 +135,12 @@ TSS2_RC pcr7PolicyDigest(ESYS_CONTEXT* esys, TPM2B_DIGEST& out) {
+   TPMT_SYM_DEF sym{};
+   sym.algorithm = TPM2_ALG_NULL;
+   ESYS_TR trial = ESYS_TR_NONE;
++  // A real policy session, not a trial one: the STMicro ST33 TPM (firmware 73.20)
++  // leaves the PCR values out of PolicyPCR in a trial session, so the sealed
++  // object would get a policy that no real session can ever satisfy.
+   TSS2_RC rc =
+       Esys_StartAuthSession(esys, ESYS_TR_NONE, ESYS_TR_NONE, ESYS_TR_NONE, ESYS_TR_NONE,
+-                            ESYS_TR_NONE, nullptr, TPM2_SE_TRIAL, &sym, TPM2_ALG_SHA256, &trial);
++                            ESYS_TR_NONE, nullptr, TPM2_SE_POLICY, &sym, TPM2_ALG_SHA256, &trial);
+   if (rc != TSS2_RC_SUCCESS) {
+     return rc;
+   }

@@ -1,10 +1,11 @@
 # Based on the AUR "biopass" package by SelfRef <arch@selfref.dev>.
-# Adds a fix for IR cameras whose YUYV mode is scrambled (Chicony 04f2:b615).
+# Adds a fix for IR cameras whose YUYV mode is scrambled (Chicony 04f2:b615),
+# and one for TPMs that get PCR policies wrong in trial sessions (STMicro ST33).
 # pkgver and _commit are maintained by ../bump.sh
 
 pkgname=biopass
 pkgver=2.2.0
-pkgrel=1
+pkgrel=2
 _commit=fea8fe2f2f825f9c3ef3ff0cca0c71b8851d073e
 pkgdesc='An alternative to Windows Hello/Howdy (IR cameras prefer MJPEG)'
 arch=('x86_64')
@@ -19,15 +20,18 @@ makedepends=('git' 'bun' 'cmake' 'rust' 'cli11' 'meson' 'ninja'
 options=(!lto !debug)
 install='setup.install'
 source=("biopass::git+$url.git#commit=$_commit"
-        'ir-prefer-mjpeg.patch')
+        'ir-prefer-mjpeg.patch'
+        'tpm-pcr7-policy-session.patch')
 sha256sums=('SKIP'
-            '67ed50e40f78b92ba2057caee07c017a2b7ecd6c1e8c4f1a93362508e906f4d0')
+            '67ed50e40f78b92ba2057caee07c017a2b7ecd6c1e8c4f1a93362508e906f4d0'
+            '7285da8c4c5a14c9c4ae54e78f5a14ff209fd38380feb1e8482c7000228708e5')
 
 prepare() {
 	cd biopass
 	# Fails on purpose if upstream changes these lines: the build stops, CI
 	# reports it, and the installed version stays as it is.
 	patch -Np1 -i ../ir-prefer-mjpeg.patch
+	patch -Np1 -i ../tpm-pcr7-policy-session.patch
 	sed -i 's/--buildtype=release/--buildtype=release -Dwerror=false/' \
 		auth/BundleLibcamera.cmake
 }
