@@ -4,9 +4,9 @@
 # pkgver and _commit are maintained by ../bump.sh
 
 pkgname=biopass
-pkgver=2.2.0
-pkgrel=2
-_commit=fea8fe2f2f825f9c3ef3ff0cca0c71b8851d073e
+pkgver=2.2.1
+pkgrel=1
+_commit=0544c780d8c0985a2d4d8540b50e1a46b0deeac1
 pkgdesc='An alternative to Windows Hello/Howdy (IR cameras prefer MJPEG)'
 arch=('x86_64')
 url='https://github.com/phucvinh57/biopass'
